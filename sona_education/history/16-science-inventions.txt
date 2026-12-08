@@ -1,0 +1,25 @@
+# Science and Invention History | The ideas and machines that changed how people live.
+L The scientific revolution | In the 1500s and 1600s people began to test ideas instead of just trusting old books. Copernicus said that Earth goes around the Sun. Galileo used a telescope to support him, and was punished by the church. Galileo went blind in old age but kept on working. Isaac Newton explained gravity and motion in 1687.
+L The Industrial Revolution | Machines changed how people worked, starting in Britain in the 1700s. James Watt made a much better steam engine. Cloth was made in factories. Trains and steamships made travel faster. Cities grew crowded and smoky, and many children worked long hours.
+L The modern age | Electricity, flight, and computers remade the world. Alexander Graham Bell, who taught deaf students, patented the telephone in 1876. The Wright brothers flew in 1903. Albert Einstein changed how we see space and time. The Internet's first link was made in 1969, and Tim Berners-Lee invented the World Wide Web in 1989.
+D 1687 | Newton explains gravity.
+D 1876 | The telephone is patented.
+D 1903 | The Wright brothers fly.
+D 1928 | Alexander Fleming discovers penicillin.
+D 1989 | The World Wide Web is invented.
+P Galileo | The scientist who studied the sky by telescope and later went blind.
+P Isaac Newton | The scientist who explained gravity.
+P James Watt | The inventor of a better steam engine.
+P Ada Lovelace | The writer of what is often called the first computer program.
+P Albert Einstein | The scientist who changed how we see space and time.
+T Patent | Legal ownership of an invention.
+T Industrial Revolution | The change from hand work to machines and factories.
+T Experiment | A test of an idea.
+T Telegraph | A machine that sent coded messages by wire.
+Q Who explained gravity in 1687? | Isaac Newton | Galileo | James Watt | Ada Lovelace | He also wrote three laws of motion.
+Q Who flew the first powered airplane in 1903? | The Wright brothers | Thomas Edison | Alexander Bell | Neil Armstrong | They flew at Kitty Hawk, North Carolina.
+Q What did Copernicus say? | Earth goes around the Sun | Earth is flat | The Moon is cheese | Stars are lamps | Galileo later supported this.
+Q Where did the Industrial Revolution begin? | Britain | Brazil | Japan | Egypt | Steam power drove it.
+Q What did Alexander Fleming discover? | Penicillin | Electricity | The telescope | Braille | It was the first widely used antibiotic.
+Q Who invented the World Wide Web? | Tim Berners-Lee | Albert Einstein | Ada Lovelace | Galileo | It was in 1989.
+Q What did Bell patent in 1876? | The telephone | The light bulb | The radio | The car | He was also a teacher of the deaf.

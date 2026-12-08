@@ -2,7 +2,7 @@
 # Copyright (C) 2026  Sona Education contributors
 """Content for the Writing app."""
 
-from .common import Question as Q
+from .model import Question as Q
 
 # Writing prompts for each level (0 young, 1 middle, 2 advanced).
 PROMPTS = [

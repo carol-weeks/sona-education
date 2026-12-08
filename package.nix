@@ -10,7 +10,6 @@
 , gsettings-desktop-schemas
 , speechd
 , espeak-ng
-, procps
 }:
 
 let
@@ -18,9 +17,12 @@ let
 in
 stdenv.mkDerivation {
   pname = "sona-education";
-  version = "1.0.0";
+  version = "1.1.0";
 
-  src = lib.cleanSource ./.;
+  src = lib.fileset.toSource {
+    root = ./.;
+    fileset = lib.fileset.unions [ ./sona_education ./data ./README.md ./LICENSE ];
+  };
 
   nativeBuildInputs = [ wrapGAppsHook3 gobject-introspection ];
   buildInputs = [
@@ -57,13 +59,13 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  # Speech tools (spd-say / espeak-ng) and pgrep must be on PATH at runtime.
+  # Speech tools (spd-say / espeak-ng) must be on PATH at runtime.
   preFixup = ''
-    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ speechd espeak-ng procps ]})
+    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ speechd espeak-ng ]})
   '';
 
   meta = with lib; {
-    description = "Accessible learning apps (writing, math, reading, spelling, typing, science) for blind and sighted learners";
+    description = "Accessible learning apps (writing, math, reading, spelling, typing, science, history) for blind and sighted learners";
     license = licenses.gpl3Plus;
     platforms = platforms.linux;
     mainProgram = "sona-education";

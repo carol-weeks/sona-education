@@ -1,0 +1,43 @@
+# American History | The story of the United States, from the colonies to today.
+L The thirteen colonies | England's colonies in North America began with Jamestown, Virginia, in 1607. In 1620 the Pilgrims landed at Plymouth, where Wampanoag people helped them survive. By 1733 there were thirteen colonies along the Atlantic coast. Some people came for religious freedom and some for land. Others were brought against their will: the first enslaved Africans in Virginia arrived in 1619.
+L The American Revolution | The colonies broke away from Britain because they were taxed without a vote in Parliament. Fighting began in 1775 at Lexington and Concord, in Massachusetts. On July 4, 1776, Congress adopted the Declaration of Independence, written mostly by Thomas Jefferson. General George Washington led the army. With help from France, the Americans won at Yorktown in 1781, and peace came in 1783.
+L The Constitution | The Constitution, written in 1787, set up the government still used today. It has three branches. Congress makes the laws, the president carries them out, and the courts judge what they mean. The first ten amendments, called the Bill of Rights, protect freedoms such as speech and religion. The Constitution at first allowed slavery, and most people could not vote.
+L Growing west | In the 1800s the United States spread to the Pacific Ocean. In 1803 Thomas Jefferson bought the Louisiana Territory from France, which doubled the country's size. After a war with Mexico, the United States took California and the Southwest in 1848. Gold, farmland, and railroads drew settlers. Native nations and Mexican families lost much of their land.
+L The Civil War | The Civil War, from 1861 to 1865, was fought over slavery. Eleven Southern states left the Union to keep it. President Abraham Lincoln issued the Emancipation Proclamation in 1863, and the Union won at Gettysburg that July. More than 600,000 soldiers died. The Thirteenth Amendment ended slavery in 1865. The years of rebuilding after the war are called Reconstruction.
+L Factories and immigrants | After the Civil War the United States became a land of factories and cities. Millions of immigrants came, many through Ellis Island in New York. Workers, including children, labored long hours in dangerous places, so they formed unions. Reformers called Progressives passed laws for safer food and work. Women won the vote across the nation in 1920.
+L Depression and World War Two | The Great Depression began in 1929, and by 1933 about one worker in four had no job. President Franklin Roosevelt's New Deal created jobs and Social Security. Japan attacked Pearl Harbor on December 7, 1941, and the United States entered World War Two. At home, more than 100,000 Japanese Americans were unfairly locked in camps. The war ended in 1945.
+L Cold War and civil rights | After 1945 the United States and the Soviet Union were rivals in the Cold War. Americans fought in Korea and Vietnam, and landed on the Moon in 1969. At home, the civil rights movement ended legal segregation. The Civil Rights Act passed in 1964 and the Voting Rights Act in 1965. The Cold War ended when the Soviet Union broke apart in 1991.
+L Into a new century | The twenty-first century has brought attacks, new technology, and new leaders. On September 11, 2001, terrorists killed nearly 3,000 people in New York, at the Pentagon, and in Pennsylvania. Wars followed in Afghanistan and Iraq. Barack Obama became the first Black president in 2009. In 2020 the COVID-19 pandemic changed daily life everywhere.
+D 1607 | Jamestown is founded.
+D 1776 | The Declaration of Independence is adopted.
+D 1787 | The Constitution is written.
+D 1803 | The Louisiana Purchase doubles the country's size.
+D 1861 to 1865 | The Civil War is fought.
+D 1920 | Women win the right to vote across the nation.
+D 1941 | Pearl Harbor is attacked.
+D 1969 | Americans land on the Moon.
+D 2001 | The September 11 attacks take place.
+P George Washington | The Revolutionary general who became the first president.
+P Thomas Jefferson | The main writer of the Declaration of Independence.
+P Abraham Lincoln | The president during the Civil War.
+P Franklin Roosevelt | The president who led the New Deal and most of World War Two.
+P Neil Armstrong | The first person to walk on the Moon.
+P James Madison | The president often called the Father of the Constitution.
+T Colony | A land ruled by a faraway country.
+T Amendment | A change added to the Constitution.
+T Bill of Rights | The first ten amendments.
+T Reconstruction | The years of rebuilding after the Civil War.
+T New Deal | Government programs to fight the Great Depression.
+T Cold War | The long rivalry between the United States and the Soviet Union.
+Q Who was the first president of the United States? | George Washington | Thomas Jefferson | Abraham Lincoln | Benjamin Franklin | He also led the army in the Revolution.
+Q When was the Declaration of Independence adopted? | 1776 | 1620 | 1812 | 1865 | It was adopted on July 4.
+Q What was the first lasting English settlement in North America? | Jamestown | Boston | Philadelphia | New York | It began in 1607.
+Q What are the first ten amendments called? | The Bill of Rights | The New Deal | The Mayflower Compact | The Federalist Papers | They protect basic freedoms.
+Q Which branch of government makes the laws? | Congress | The president | The Supreme Court | The army | The House and the Senate make up Congress.
+Q What was the main cause of the Civil War? | Slavery | Taxes on tea | Gold in California | A quarrel with Spain | Southern states left the Union to keep slavery.
+Q Which purchase doubled the size of the country in 1803? | The Louisiana Purchase | The Alaska Purchase | The Gadsden Purchase | The Florida Purchase | It was bought from France.
+Q What event brought the United States into World War Two? | The attack on Pearl Harbor | The sinking of the Titanic | The stock market crash | The Moon landing | It happened on December 7, 1941.
+Q What was the New Deal? | Programs to fight the Great Depression | A peace treaty | A railroad | A plan for the Moon landing | Franklin Roosevelt led it.
+Q Which law, passed in 1964, banned segregation in public places? | The Civil Rights Act | The Stamp Act | The Homestead Act | The Dawes Act | It also banned unfair treatment in jobs.
+Q Through which island did many immigrants enter New York? | Ellis Island | Alcatraz Island | Long Island | Angel Island | Millions were checked there.
+Q Who issued the Emancipation Proclamation? | Abraham Lincoln | Ulysses Grant | Andrew Jackson | Robert E. Lee | It was issued in 1863.

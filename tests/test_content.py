@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+from sona_education.content_history import HISTORY  # noqa: E402
 from sona_education.content_reading import PASSAGES  # noqa: E402
 from sona_education.content_science import SCIENCE  # noqa: E402
 from sona_education.content_spelling import WORDS  # noqa: E402
@@ -33,6 +34,17 @@ class ContentTests(unittest.TestCase):
             for _t, _text, qs in level:
                 for q in qs:
                     check(self, q)
+
+    def test_history(self):
+        self.assertGreaterEqual(len(HISTORY), 20)
+        for c in HISTORY:
+            self.assertGreaterEqual(len(c.lessons), 3, c.name)
+            self.assertGreaterEqual(len(c.questions), 7, c.name)
+            for q in c.questions + c.review_questions():
+                check(self, q)
+                self.assertEqual(len(q.choices), 4, q.text)
+            for title, text in c.guide():
+                self.assertTrue(text, (c.name, title))
 
     def test_levels_complete(self):
         self.assertEqual(len(PASSAGES), 3)

@@ -12,13 +12,14 @@ from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
 
 from . import __version__
 from .accounts import UserStore
-from .common import (LEVELS, Progress, Settings, body_label, heading,
-                     make_button, set_a11y)
+from .common import (LEVELS, Progress, Settings, announce, body_label, heading,
+                     make_button, scroll_to_focus, set_a11y)
+from .sections.history import HistorySection
 from .sections.login import LoginSection
 from .sections.math_app import MathSection
 from .sections.reading import ReadingSection
 from .sections.science import ScienceSection
-from .sections.settings import ProgressSection, SettingsSection
+from .sections.settings import KEYBOARD_HELP, ProgressSection, SettingsSection
 from .sections.spelling import SpellingSection
 from .sections.typing_tutor import TypingSection
 from .sections.writing import WritingSection
@@ -33,12 +34,15 @@ HOME_ITEMS = [
     ("spelling", "Spe_lling", "Hear words and spell them"),
     ("typing", "_Typing", "Learn to touch type with spoken keys"),
     ("science", "S_cience", "Biology, chemistry, physics, and more"),
+    ("history", "_History", "Native American, American, and world history, "
+     "with study guides and quizzes"),
     ("progress", "My _Progress", "See your saved scores"),
     ("settings", "S_ettings", "Level, speech, text size, and colors"),
 ]
 
 BASE_CSS = """
-*:focus { outline: 3px solid #1e90ff; outline-offset: 2px; }
+*:focus { outline: 3px solid #0b57d0; outline-offset: 2px; }
+label:focus { box-shadow: 0 0 0 3px #0b57d0; }
 """
 
 # (background, text, button background, accent for borders/buttons, focus)
@@ -57,8 +61,12 @@ button {{ background-image: none; background-color: {btn}; color: {fg};
 button:hover {{ background-color: {accent}; color: {bg}; }}
 entry, textview, textview text {{ background-color: {bg}; color: {fg};
          caret-color: {fg}; border: 2px solid {accent}; }}
+label:focus {{ box-shadow: 0 0 0 3px {focus}; }}
+label selection, textview text selection {{ background-color: {fg};
+         color: {bg}; }}
 scale trough {{ background-color: {accent}; }}
 scale slider {{ background-color: {fg}; border: 2px solid {accent}; }}
+button:disabled, radiobutton:disabled, label:disabled {{ color: {fg}; }}
 *:focus {{ outline: 4px solid {focus}; outline-offset: 2px; }}
 """
 
@@ -87,7 +95,7 @@ class Home(Gtk.Box):
             button.set_size_request(-1, 64)
             grid.attach(button, i % 2, i // 2, 1, 1)
             self.buttons.append(button)
-        row = len(HOME_ITEMS) // 2
+        row = (len(HOME_ITEMS) + 1) // 2
         sign_out = make_button("Sign _out", lambda *_: ctx.sign_out(),
                                "Save your progress and switch user")
         quit_btn = make_button("_Quit", lambda *_: ctx.quit_app(),
@@ -115,7 +123,8 @@ class Home(Gtk.Box):
         self.buttons[0].grab_focus()
         if ctx.settings.get("announce_pages"):
             ctx.say("Sona Education home. %s Choose an activity: writing, "
-                    "math, reading, spelling, typing, science, my progress, "
+                    "math, reading, spelling, typing, science, "
+                    "history, my progress, "
                     "or settings." % who)
 
 
@@ -140,11 +149,18 @@ class Window(Gtk.ApplicationWindow):
 
         self.stack = Gtk.Stack()
         self.add(self.stack)
+        self.last_message = ""
+        Gtk.Settings.get_default().set_property(
+            "gtk-label-select-on-focus", False)
         self.home = Home(self)
         self.sections = {}
-        self.stack.add_named(self.home, "home")
+        holder = Gtk.ScrolledWindow()
+        holder.add(self.home)
+        scroll_to_focus(holder, self.home)
+        self.stack.add_named(holder, "home")
         for cls in (LoginSection, WritingSection, MathSection, ReadingSection,
                     SpellingSection, TypingSection, ScienceSection,
+                    HistorySection,
                     ProgressSection, SettingsSection):
             section = cls(self)
             self.sections[cls.key] = section
@@ -217,16 +233,44 @@ class Window(Gtk.ApplicationWindow):
         self.settings.set("level", index)
 
     def say(self, text):
+        """Speak with the built-in voice. Screen readers read the page itself,
+        so this is silent when spoken feedback is off."""
+        self.last_message = text
         self.speaker.say(text)
+
+    def tell(self, text):
+        """Say something important that a screen reader would not notice by
+        itself, such as whether an answer was right."""
+        self.last_message = text
+        if self.speaker.enabled and self.speaker.available:
+            self.speaker.say(text)
+        else:
+            # Just after the focus has moved, so it is not talked over.
+            GLib.timeout_add(150, self._announce, text)
+
+    def _announce(self, text):
+        announce(self, text)
+        return False
+
+    def change_text_size(self, step):
+        sizes = [16, 22, 30]
+        now = self.settings.get("text_size")
+        index = sizes.index(now) if now in sizes else 0
+        index = max(0, min(len(sizes) - 1, index + step))
+        self.settings.set("text_size", sizes[index])
+        self.apply_style()
+        self.tell("%s text size." % ("Normal", "Large", "Extra large")[index])
 
     def go_home(self):
         self.speaker.stop()
+        self.set_title("Sona Education")
         self.stack.set_visible_child_name("home")
         self.home.on_show()
 
     def open_section(self, key):
         self.speaker.stop()
         section = self.sections[key]
+        self.set_title("%s - Sona Education" % section.title)
         self.stack.set_visible_child_name(key)
         section.on_show()
 
@@ -246,6 +290,25 @@ class Window(Gtk.ApplicationWindow):
             if name != "home":
                 self.sections[name].back()
             return True
+        if event.keyval == Gdk.KEY_F1:
+            self.tell(KEYBOARD_HELP)
+            return True
+        if event.keyval == Gdk.KEY_F5:
+            self.tell(self.last_message)
+            return True
+        if event.state & Gdk.ModifierType.CONTROL_MASK:
+            if event.keyval in (Gdk.KEY_plus, Gdk.KEY_equal, Gdk.KEY_KP_Add):
+                self.change_text_size(1)
+                return True
+            if event.keyval in (Gdk.KEY_minus, Gdk.KEY_KP_Subtract):
+                self.change_text_size(-1)
+                return True
+            # In a text box Control Home means "go to the start".
+            if event.keyval == Gdk.KEY_Home and not isinstance(
+                    self.get_focus(), (Gtk.Entry, Gtk.TextView)):
+                if self.stack.get_visible_child_name() != "login":
+                    self.go_home()
+                return True
         return False
 
 

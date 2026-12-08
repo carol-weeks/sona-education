@@ -99,7 +99,7 @@ class SpellingView(Gtk.Box):
         self.info.set_text(head + " Listen to the word and type it.")
         set_a11y(self.info, head)
         self.entry.grab_focus()
-        self.ctx.say("%s Spell the word: %s." % (head, self.current[0]))
+        self.ctx.tell("%s Spell the word: %s." % (head, self.current[0]))
 
     def hear_word(self, *_):
         self.ctx.speaker.say("The word is: %s." % self.current[0], force=True)
@@ -130,14 +130,14 @@ class SpellingView(Gtk.Box):
         message = "Skipped. The word is %s, spelled %s. Press Enter for the " \
                   "next word." % (self.current[0], spell_out(self.current[0]))
         self.feedback.set_text(message)
-        self.ctx.say(message)
+        self.ctx.tell(message)
 
     def check(self, *_):
         if self.answered:
             return
         guess = self.entry.get_text().strip().lower()
         if not guess:
-            self.ctx.say("Please type the word first.")
+            self.ctx.tell("Please type the word first.")
             self.entry.grab_focus()
             return
         word = self.current[0]
@@ -155,7 +155,7 @@ class SpellingView(Gtk.Box):
                 word, spell_out(word))
         message += " Press Enter for the next word."
         self.feedback.set_text(message)
-        self.ctx.say(message)
+        self.ctx.tell(message)
 
     def finish(self):
         self.finished = True
@@ -172,7 +172,7 @@ class SpellingView(Gtk.Box):
         self.retry_btn.show()
         self.exit_btn.show()
         self.info.grab_focus()
-        self.ctx.say(text)
+        self.ctx.tell(text)
 
     def retry(self, *_):
         view = SpellingView(self.section, True)

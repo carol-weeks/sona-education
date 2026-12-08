@@ -6,6 +6,7 @@ import sys
 import tempfile
 import traceback
 
+os.environ["SONA_EDUCATION_SILENT"] = "1"
 os.environ["XDG_DATA_HOME"] = tempfile.mkdtemp(prefix="sona-smoke-")
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -55,7 +56,7 @@ def run(application):
     win.speaker.enabled = False
 
     for key in ("writing", "math", "reading", "spelling", "typing",
-                "science", "progress", "settings"):
+                "science", "history", "progress", "settings"):
         step("open " + key, lambda k=key: win.open_section(k))
         pump()
 
@@ -83,11 +84,48 @@ def run(application):
         sections["science"].open_quiz("Biology")
         view = sections["science"]._activity
         while not view.result_label.get_visible():
+            pump()
+            assert view.question_label.is_focus(), win.get_focus()
+            assert not any(r.get_active() for r in view.radios)
+            view.on_submit()  # nothing chosen yet: must ask, not mark wrong
+            assert not view.answered
             view.radios[0].set_active(True)
+            view.radios[0].grab_focus()
             view.on_submit()
             view.on_next()
     step("finish a quiz", quiz_flow)
     assert not win.progress.is_empty(), "quiz result not recorded"
+
+    from sona_education.content_history import HISTORY
+    history = sections["history"]
+    win.open_section("history")
+    for c in HISTORY:
+        step("history: " + c.name, lambda c=c: history.open_category(c))
+        for fn in (history.open_lessons, history.open_guide,
+                   history.open_quiz, history.open_review):
+            step("  " + fn.__name__, fn)
+            pump()
+            assert isinstance(win.get_focus(), Gtk.Label), win.get_focus()
+    step("history back to category", history.back)
+    assert history.category is HISTORY[-1]
+    step("history back to list", history.back)
+    assert history.category is None
+    assert "How to Study" in win.get_focus().get_label()
+    step("history mixed", history.open_mixed)
+
+    import gi as _gi
+    _gi.require_version("Atk", "1.0")
+    heard = []
+    acc = win.get_accessible()
+    from gi.repository import Atk
+    for sig in ("notification", "announcement"):
+        try:
+            acc.connect(sig, lambda _a, text, *_r: heard.append(text))
+        except TypeError:
+            pass
+    win._announce("hello reader")
+    assert heard == ["hello reader"], heard
+    step("bigger text", lambda: win.change_text_size(1))
 
     # Typing: correct keys accepted, wrong key rejected.
     def typing_flow():

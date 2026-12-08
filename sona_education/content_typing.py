@@ -2,7 +2,7 @@
 # Copyright (C) 2026  Sona Education contributors
 """Typing lessons and typing knowledge questions."""
 
-from .common import Question as Q
+from .model import Question as Q
 
 # (title, mode, text). mode "keys" spells the text key by key when read aloud;
 # mode "words" reads whole words.

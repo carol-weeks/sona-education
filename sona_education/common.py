@@ -5,14 +5,16 @@
 import json
 import os
 import random
-import shutil
-import subprocess
+import re
 
 import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Atk", "1.0")
-from gi.repository import Atk, GLib, Gtk  # noqa: E402
+gi.require_version("Gdk", "3.0")
+from gi.repository import Atk, Gdk, GLib, Gtk  # noqa: E402
+
+from .model import Question  # noqa: E402
 
 LEVELS = [
     "Young learners (about ages 5 to 8)",
@@ -50,13 +52,29 @@ def save_json(path, value):
         pass
 
 
+_READER = re.compile(r"(^|/)(linda|orca)([-.\d]*)(/|$)")
+
+
 def _screen_reader_running():
-    if shutil.which("pgrep"):
+    """True when Linda or Orca is running for this user. Only reads /proc, so
+    it can never disturb the screen reader."""
+    try:
+        pids = [p for p in os.listdir("/proc") if p.isdigit()]
+    except OSError:
+        return False
+    for pid in pids:
         try:
-            return subprocess.run(["pgrep", "-x", "orca"],
-                                  stdout=subprocess.DEVNULL).returncode == 0
+            if os.stat("/proc/" + pid).st_uid != os.getuid():
+                continue
+            with open("/proc/%s/cmdline" % pid, "rb") as fh:
+                args = fh.read().decode("utf-8", "replace").split("\0")
         except OSError:
-            return False
+            continue
+        # A Python program: "python3 -I -B /nix/store/x-linda-2026/..."
+        for arg in args[:4]:
+            if len(arg) < 300 and _READER.search(
+                    re.sub(r"/nix/store/[a-z0-9]{32}-", "/", arg)):
+                return True
     return False
 
 
@@ -68,13 +86,14 @@ THEMES = [
 ]
 
 DEFAULT_SETTINGS = {
-    "speech": None,  # None = decide on first run (off if Orca is running)
+    "speech": None,  # None = decide on first run (off with a screen reader)
     "rate": 0,
     "level": 1,
     "text_size": 16,
     "theme": "standard",
     "echo_keys": True,
     "announce_pages": True,
+    "speech_checked": 2,
 }
 
 
@@ -89,9 +108,13 @@ class Settings:
             saved = load_json(os.path.join(directory, "settings.json"), {})
             if saved.pop("high_contrast", False) and "theme" not in saved:
                 saved["theme"] = "dark"  # migrate the old on/off setting
+            if saved and saved.get("speech_checked") != 2:
+                # Older versions did not notice Linda, so decide again once.
+                saved["speech"] = None
+                saved["speech_checked"] = 2
             self.values.update(saved)
         if self.values["speech"] is None:
-            # If Orca is running it already speaks, so avoid double speech.
+            # If a screen reader is running it already speaks, so avoid double speech.
             self.values["speech"] = not _screen_reader_running()
 
     def get(self, key):
@@ -196,31 +219,46 @@ def heading(text):
     return label
 
 
+def make_readable(label):
+    """Let the keyboard reach a label. GTK only gives a label the focus when
+    it is selectable; then readers can also review it letter by letter."""
+    label.set_selectable(True)
+    label.set_can_focus(True)
+
+
+def scroll_to_focus(scroller, box):
+    """Keep the focused control on screen, which matters with large text."""
+    box.set_focus_vadjustment(scroller.get_vadjustment())
+    box.set_focus_hadjustment(scroller.get_hadjustment())
+
+
+def announce(widget, text):
+    """Ask the screen reader (Linda or Orca) to say something."""
+    acc = widget.get_accessible()
+    for signal, args in (("notification", (text, Atk.Live.ASSERTIVE))
+                         if hasattr(Atk, "Live") else ("", ()),
+                         ("announcement", (text,))):
+        try:
+            if signal:
+                acc.emit(signal, *args)
+                return
+        except (TypeError, AttributeError):
+            continue
+
+
 def body_label(text="", focusable=False):
     label = Gtk.Label(label=text, xalign=0)
     label.set_line_wrap(True)
     label.set_max_width_chars(80)
     if focusable:
-        label.set_can_focus(True)
+        make_readable(label)
     return label
 
 
 def alert_label():
-    """A label that screen readers treat as an alert (announced on change)."""
-    label = body_label("")
-    try:
-        label.get_accessible().set_role(Atk.Role.ALERT)
-    except Exception:
-        pass
-    return label
-
-
-class Question:
-    def __init__(self, text, choices, answer, explanation=""):
-        self.text = text
-        self.choices = list(choices)
-        self.answer = answer  # index into choices
-        self.explanation = explanation
+    """A message label. Reachable with Tab so it can be read again; pages
+    announce new messages themselves with ctx.tell()."""
+    return body_label("", focusable=True)
 
 
 def letter(i):
@@ -256,8 +294,10 @@ class Section(Gtk.Box):
         scroller = Gtk.ScrolledWindow()
         scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
         scroller.add(self.menu_box)
+        scroll_to_focus(scroller, self.menu_box)
         self.stack.add_named(scroller, "menu")
         self._activity = None
+        self._holder = None
         self._first = None
         self._intro = self.intro
 
@@ -286,14 +326,19 @@ class Section(Gtk.Box):
 
     # -- activities ---------------------------------------------------------
     def open_activity(self, widget, focus=None):
-        if self._activity is not None:
-            self.stack.remove(self._activity)
+        if self._holder is not None:
+            self.stack.remove(self._holder)
         self._activity = widget
-        self.stack.add_named(widget, "activity")
-        widget.show_all()
+        self._holder = Gtk.ScrolledWindow()
+        self._holder.add(widget)
+        scroll_to_focus(self._holder, widget)
+        self.stack.add_named(self._holder, "activity")
+        self._holder.show_all()
         self.stack.set_visible_child_name("activity")
         if focus is not None:
             focus.grab_focus()
+        elif hasattr(widget, "start_focus"):
+            widget.start_focus().grab_focus()
 
     def back(self):
         if self.stack.get_visible_child_name() == "activity":
@@ -349,7 +394,6 @@ class QuizView(Gtk.Box):
         self.next_btn = make_button("_Next question", self.on_next)
         self.next_btn.set_no_show_all(True)
         self.result_label = alert_label()
-        self.result_label.set_can_focus(True)
         self.result_label.set_no_show_all(True)
         self.retry_btn = make_button("Try _again", self.on_retry,
                                      "Start this quiz again with new questions")
@@ -363,7 +407,32 @@ class QuizView(Gtk.Box):
                        self.next_btn, self.result_label, self.retry_btn,
                        self.exit_btn):
             self.pack_start(widget, False, False, 0)
+        self.connect("key-press-event", self.on_key)
         self.show_question()
+
+    def start_focus(self):
+        return self.question_label
+
+    def on_key(self, _widget, event):
+        """Number keys or letters choose an answer; Enter on one submits."""
+        if event.state & (Gdk.ModifierType.CONTROL_MASK |
+                          Gdk.ModifierType.MOD1_MASK):
+            return False
+        if self.answered or not self.choice_box.get_visible():
+            return False
+        if event.keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):
+            if any(r.is_focus() for r in self.radios):
+                self.on_submit()
+                return True
+            return False
+        char = chr(Gdk.keyval_to_unicode(event.keyval) or 0).lower()
+        for keys in ("12345678", "abcdefgh"):
+            index = keys.find(char) if char else -1
+            if 0 <= index < len(self.radios):
+                self.radios[index].set_active(True)
+                self.radios[index].grab_focus()
+                return True
+        return False
 
     def show_question(self):
         q = self.questions[self.index]
@@ -375,18 +444,17 @@ class QuizView(Gtk.Box):
         for child in self.choice_box.get_children():
             self.choice_box.remove(child)
         self.radios = []
-        group = None
+        # A hidden first member, so no real answer starts out selected.
+        group = self.unchosen = Gtk.RadioButton()
         for i, choice in enumerate(q.choices):
             text = "%s. %s" % (letter(i), choice)
-            if group is None:
-                radio = Gtk.RadioButton.new_with_label(None, text)
-                group = radio
-            else:
-                radio = Gtk.RadioButton.new_with_label_from_widget(group, text)
+            radio = Gtk.RadioButton.new_with_label_from_widget(group, text)
+            radio.get_child().set_line_wrap(True)
             self.radios.append(radio)
             self.choice_box.pack_start(radio, False, False, 0)
         self.choice_box.show_all()
         self.feedback.set_text("")
+        self.choice_box.set_sensitive(True)
         self.submit_btn.show()
         self.next_btn.hide()
         self.question_label.grab_focus()
@@ -403,7 +471,7 @@ class QuizView(Gtk.Box):
                 chosen = i
         if chosen is None:
             self.feedback.set_text("Please choose an answer first.")
-            self.ctx.say("Please choose an answer first.")
+            self.ctx.tell("Please choose an answer first.")
             return
         self.answered = True
         if chosen == q.answer:
@@ -413,13 +481,14 @@ class QuizView(Gtk.Box):
             message = "Not quite. The correct answer is %s: %s. %s" % (
                 letter(q.answer), q.choices[q.answer], q.explanation)
         self.feedback.set_text(message.strip())
-        self.ctx.say(message)
+        self.choice_box.set_sensitive(False)
         self.submit_btn.hide()
         last = self.index == len(self.questions) - 1
         self.next_btn.set_label("See my _results" if last else "_Next question")
         self.next_btn.set_use_underline(True)
         self.next_btn.show()
         self.next_btn.grab_focus()
+        self.ctx.tell(message)
 
     def on_next(self, *_):
         if self.index + 1 < len(self.questions):
@@ -472,10 +541,11 @@ class LessonView(Gtk.Box):
 
         self.counter = body_label()
         self.title_label = heading("")
-        self.title_label.set_can_focus(True)
+        make_readable(self.title_label)
         self.text_view = Gtk.TextView()
         self.text_view.set_editable(False)
         self.text_view.set_cursor_visible(True)
+        self.text_view.set_accepts_tab(False)
         self.text_view.set_wrap_mode(Gtk.WrapMode.WORD)
         self.text_view.set_left_margin(8)
         self.text_view.set_right_margin(8)
@@ -510,6 +580,9 @@ class LessonView(Gtk.Box):
         self.pack_start(buttons, False, False, 0)
         self.show_lesson(speak=True)
 
+    def start_focus(self):
+        return self.title_label
+
     def show_lesson(self, speak=False):
         title, text = self.lessons[self.index]
         self.counter.set_text("Lesson %d of %d" % (self.index + 1,
@@ -517,7 +590,9 @@ class LessonView(Gtk.Box):
         self.title_label.set_markup("<b><big><big>%s</big></big></b>"
                                     % GLib.markup_escape_text(title))
         set_a11y(self.title_label, title)
-        self.text_view.get_buffer().set_text(text)
+        buf = self.text_view.get_buffer()
+        buf.set_text(text)
+        buf.place_cursor(buf.get_start_iter())
         self.prev_btn.set_sensitive(self.index > 0)
         self.next_btn.set_sensitive(self.index < len(self.lessons) - 1)
         self.title_label.grab_focus()

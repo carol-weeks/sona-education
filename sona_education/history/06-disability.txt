@@ -1,0 +1,28 @@
+# Blind and Disability History | Braille, schools, guide dogs, inventions, and disability rights.
+L Reading by touch | Louis Braille, a blind French student, gave blind people a fast way to read and write. He was blinded as a small child. In 1824, at about fifteen, he worked out a system of raised dots, based on a night writing code by Charles Barbier. Each braille cell has up to six dots. Braille now serves languages, math, and music around the world.
+L Schools and leaders | Schools for disabled people began in the late 1700s and opened many doors. Valentin Haüy founded the first school for blind students in Paris in about 1785. The first American school for the deaf opened in Connecticut in 1817. Helen Keller, who was deaf and blind, learned language from Anne Sullivan in 1887, finished college, and spoke for disabled people everywhere.
+L Canes, dogs, and talking machines | New tools gave blind people more freedom. Schools trained guide dogs for blind soldiers after World War One, and The Seeing Eye opened in America in 1929. The long white cane method was developed for blinded soldiers in the 1940s. Talking books began in the 1930s. In 1976 Ray Kurzweil showed a machine that read print aloud, and free screen readers such as NVDA and Orca came in the 2000s.
+L Disability rights | Disabled people won their rights by organizing together. The National Federation of the Blind began in 1940. In 1977 protesters, including Judy Heumann, stayed in a San Francisco federal building for over three weeks to win a rule called Section 504. In 1990 people left their wheelchairs and crawled up the Capitol steps. That July, the Americans with Disabilities Act became law.
+D 1824 | Louis Braille works out his dot system.
+D 1887 | Anne Sullivan begins teaching Helen Keller.
+D 1929 | The Seeing Eye guide dog school opens.
+D 1977 | Protesters win Section 504 rules.
+D 1990 | The Americans with Disabilities Act becomes law.
+P Louis Braille | The inventor of raised dot reading and writing.
+P Helen Keller | The deaf and blind author and speaker.
+P Anne Sullivan | Helen Keller's teacher.
+P Judy Heumann | A leader of the 1977 protest for disability rights.
+P Morris Frank | The blind man who helped start The Seeing Eye with his dog Buddy.
+P Jacobus tenBroek | The blind professor who founded the National Federation of the Blind.
+T Braille cell | A group of up to six raised dots.
+T Accessibility | Making things so that everyone can use them.
+T Screen reader | A program that speaks or brailles what is on a screen.
+T Americans with Disabilities Act | The 1990 law against unfair treatment of disabled people.
+Q How many dots are in a full braille cell? | Six | Three | Ten | Twenty | They form two columns of three.
+Q Who was Helen Keller's teacher? | Anne Sullivan | Judy Heumann | Marie Curie | Clara Barton | She spelled words into Helen's hand.
+Q What does the Americans with Disabilities Act do? | Bans unfair treatment of disabled people | Pays for guide dogs | Invented braille | Started the Olympics | It became law in 1990.
+Q What was The Seeing Eye? | The first guide dog school in America | A telescope | A newspaper | A hospital ship | It opened in 1929.
+Q Louis Braille's idea grew from a code for what use? | Reading messages at night | Sending telegraphs | Playing the piano | Counting money | Charles Barbier made that code.
+Q What did Ray Kurzweil show in 1976? | A machine that read print aloud | A white cane | A hearing aid | A wheelchair | It was an early reading machine.
+Q What was won by the 1977 sit-in in San Francisco? | Section 504 rules | The vote | Free bus rides | Social Security | Judy Heumann was one leader.
+Q What is a screen reader? | A program that speaks what is on the screen | A pair of glasses | A large television | A book stand | Linda, Orca, and NVDA are examples.

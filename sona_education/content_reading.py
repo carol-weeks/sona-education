@@ -2,7 +2,7 @@
 # Copyright (C) 2026  Sona Education contributors
 """Reading passages with comprehension questions."""
 
-from .common import Question as Q
+from .model import Question as Q
 
 # PASSAGES[level] = list of (title, text, [Question, ...])
 PASSAGES = [

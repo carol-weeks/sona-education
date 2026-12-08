@@ -136,7 +136,7 @@ class LoginSection(PageSection):
             entry.set_text("")
             text = "That PIN is not correct. Please try again."
             message.set_text(text)
-            self.ctx.say(text)
+            self.ctx.tell(text)
             entry.grab_focus()
 
         entry.connect("activate", submit)
@@ -170,7 +170,7 @@ class LoginSection(PageSection):
                 name.get_text(), pin.get_text(), pin2.get_text())
             if error:
                 message.set_text(error)
-                self.ctx.say(error)
+                self.ctx.tell(error)
                 name.grab_focus()
                 return
             self.ctx.create_profile(name.get_text().strip(), pin.get_text())

@@ -132,7 +132,7 @@ class MathPractice(Gtk.Box):
         self.feedback.set_text("")
         self.update_score()
         self.entry.grab_focus()
-        self.ctx.say("What is %s?" % spoken)
+        self.ctx.tell("What is %s?" % spoken)
 
     def repeat(self, *_):
         self.ctx.speaker.say("What is %s?" % self.problem[1], force=True)
@@ -160,7 +160,7 @@ class MathPractice(Gtk.Box):
             value = int(text)
         except ValueError:
             self.feedback.set_text("Please type a whole number.")
-            self.ctx.say("Please type a whole number.")
+            self.ctx.tell("Please type a whole number.")
             self.entry.grab_focus()
             return
         answer = self.problem[2]
@@ -176,7 +176,7 @@ class MathPractice(Gtk.Box):
         message += " Press Enter for the next problem."
         self.feedback.set_text(message)
         self.update_score()
-        self.ctx.say(message)
+        self.ctx.tell(message)
 
 
 class MathSection(Section):

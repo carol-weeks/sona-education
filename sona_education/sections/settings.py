@@ -24,7 +24,11 @@ KEYBOARD_HELP = (
     "Keyboard help. Tab moves to the next control and Shift Tab moves back. "
     "Enter or Space presses a button. Arrow keys change a choice in a group "
     "of options. Escape goes back one step. Control Q quits. Hold Alt and "
-    "press the underlined letter on any button to jump straight to it.")
+    "press the underlined letter on any button to jump straight to it. "
+    "F1 gives this help on any page. F5 repeats the last message. Control "
+    "Home goes to the main menu. Control plus and Control minus change the "
+    "text size. In a quiz, press 1 to 4 or A to D to choose an answer, then "
+    "Enter to submit it.")
 
 
 def group(title, description=None):
@@ -88,7 +92,7 @@ class SettingsSection(PageSection):
         speech.connect("toggled", self.on_speech)
         inner.pack_start(speech, False, False, 0)
         inner.pack_start(body_label(
-            "Turn this off if you use a screen reader such as Orca, which "
+            "Turn this off if you use a screen reader such as Linda or Orca, which "
             "already reads the screen. Read aloud buttons always work."),
             False, False, 0)
 

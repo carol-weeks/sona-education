@@ -97,7 +97,7 @@ class TypingView(Gtk.Box):
         what = "Typing test." if self.is_test else "Typing lesson."
         self.status.set_text("Type the text above. Press Alt H to hear it, "
                              "or Alt K to hear the next key.")
-        self.ctx.say("%s %s Type: %s. Start typing when you are ready." % (
+        self.ctx.tell("%s %s Type: %s. Start typing when you are ready." % (
             what, self.title, spoken_target(self.mode, self.target)))
 
     def hear_target(self, *_):
@@ -146,7 +146,7 @@ class TypingView(Gtk.Box):
             else:
                 message = "That is the end of the text."
             self.status.set_text(message)
-            self.ctx.speaker.say_char(message, char_mode=False)
+            self.ctx.tell(message)
             return
         self.previous_length = len(text)
         if added > 0:
@@ -184,7 +184,7 @@ class TypingView(Gtk.Box):
         if self.lesson_index is not None and \
                 self.lesson_index + 1 < len(LESSONS):
             self.next_btn.show()
-        self.ctx.say(message)
+        self.ctx.tell(message)
 
     def restart(self, *_):
         view = TypingView(self.section, self.title, self.mode, self.target,

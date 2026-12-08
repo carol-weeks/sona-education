@@ -62,7 +62,7 @@ class WritingStudio(Gtk.Box):
         self.prompt_label.set_text("Writing prompt: " + self.prompt)
         set_a11y(self.prompt_label, "Writing prompt: " + self.prompt)
         if speak:
-            self.ctx.say("Writing prompt: " + self.prompt)
+            self.ctx.tell("Writing prompt: " + self.prompt)
 
     def hear_prompt(self, *_):
         self.ctx.speaker.say("Writing prompt: " + self.prompt, force=True)
@@ -105,7 +105,7 @@ class WritingStudio(Gtk.Box):
 
     def report(self, message):
         self.status.set_text(message)
-        self.ctx.say(message)
+        self.ctx.tell(message)
 
 
 class WritingSection(Section):
@@ -127,7 +127,7 @@ class WritingSection(Section):
     def open_studio(self):
         studio = WritingStudio(self)
         self.open_activity(studio, studio.text_view)
-        self.ctx.say("Writing studio. %s. The writing area is ready." %
+        self.ctx.tell("Writing studio. %s. The writing area is ready." %
                      studio.prompt)
 
     def open_tips(self):

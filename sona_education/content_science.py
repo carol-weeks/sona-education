@@ -2,7 +2,7 @@
 # Copyright (C) 2026  Sona Education contributors
 """Science content: branches with lessons and quiz questions."""
 
-from .common import Question as Q
+from .model import Question as Q
 
 # SCIENCE[name] = (description, [(lesson title, text)], [Question])
 SCIENCE = {

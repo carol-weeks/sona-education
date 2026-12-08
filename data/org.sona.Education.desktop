@@ -2,10 +2,10 @@
 Type=Application
 Name=Sona Education
 GenericName=Learning Apps
-Comment=Accessible writing, math, reading, spelling, typing and science for blind and sighted learners
+Comment=Accessible writing, math, reading, spelling, typing, science and history for blind and sighted learners
 Exec=sona-education
 Icon=org.sona.Education
 Terminal=false
 Categories=Education;
-Keywords=education;learning;typing;spelling;math;reading;science;accessible;blind;
+Keywords=education;learning;typing;spelling;math;reading;science;history;accessible;blind;
 StartupNotify=true

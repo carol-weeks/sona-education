@@ -1,0 +1,25 @@
+# Medicine, Work, and Everyday Life | How ordinary people lived, worked, and stayed well.
+L Medicine | For most of history people did not know that germs cause disease. In 1796 Edward Jenner tested the first vaccine, against smallpox. Florence Nightingale made nursing cleaner and better organized in the 1850s. Louis Pasteur showed that germs spoil food and cause illness. By 1980 vaccines had wiped out smallpox. Jonas Salk's polio vaccine came in 1955.
+L Work and unions | Workers joined together in unions to win safer and shorter workdays. In the 1800s people often worked twelve hours a day, six days a week. In 1911 a fire at the Triangle Shirtwaist factory in New York killed 146 workers, most of them young women, and led to safety laws. In 1938 an American law limited child labor and set a minimum wage.
+L Daily life | Everyday life changed more in the last 200 years than in the 2,000 before. In 1800 most families lived on farms, cooked over fires, and read by candles. Electric light, running water, and refrigerators came to many American homes by the 1930s. Cars became common after Henry Ford's Model T of 1908. Then came television, computers, and smartphones.
+D 1796 | Edward Jenner tests a vaccine.
+D 1908 | Ford sells the Model T.
+D 1911 | The Triangle factory fire kills 146 workers.
+D 1938 | An American law limits child labor.
+D 1980 | Smallpox is declared wiped out.
+P Edward Jenner | The doctor who tested the first vaccine.
+P Florence Nightingale | The founder of modern nursing.
+P Louis Pasteur | The scientist who showed that germs cause illness.
+P Jonas Salk | The maker of a polio vaccine.
+P Henry Ford | The maker of the Model T car.
+T Vaccine | Medicine that trains the body to fight a disease.
+T Union | Workers joined together to protect their rights.
+T Strike | When workers stop work to win a demand.
+T Minimum wage | The lowest pay the law allows.
+Q Which disease did the first vaccine fight? | Smallpox | Polio | The flu | Measles | Edward Jenner tested it in 1796.
+Q Who founded modern nursing? | Florence Nightingale | Marie Curie | Rosa Parks | Joan of Arc | She made hospitals cleaner.
+Q What is a union? | Workers joined together | A type of car | A hospital | A vaccine | Unions won shorter workdays.
+Q What did Louis Pasteur show? | Germs cause illness | Cars can be cheap | Earth is round | Iron floats | Pasteurized milk is named for him.
+Q What followed the Triangle factory fire? | New safety laws | A war | A longer workday | The first car | The fire was in 1911.
+Q Which car did Henry Ford sell from 1908? | The Model T | The Mustang | The Beetle | The Jeep | It made cars common.
+Q What is a strike? | Stopping work to win a demand | Hiring new workers | A pay raise | A vacation | Unions sometimes call them.
